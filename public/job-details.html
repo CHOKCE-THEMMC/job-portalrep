@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details - JobConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    <a href="index.html">JobConnect</a>
+                </div>
+
+                <div class="menu-toggle" id="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="find-jobs.html" class="nav-link active">Find Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="post-job.html" class="nav-link">Post a Job</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="career-advice.html" class="nav-link">Career Advice</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About Us</a>
+                    </li>
+                </ul>
+                </nav>
+
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline" id="login-link">Login</a>
+                    <a href="register.html" class="btn btn-primary" id="register-link">Register</a>
+                    <a href="dashboard.html" class="btn btn-primary" id="dashboard-link" style="display: none;">Dashboard</a>
+                    <button class="btn btn-outline" id="logout-btn" style="display: none;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="job-details-container">
+        <div id="job-details-content">
+            <!-- Job details will be loaded here -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>JobConnect</h3>
+                    <p>The leading platform for job seekers and employers to connect with opportunities.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>For Job Seekers</h3>
+                    <ul>
+                        <li><a href="find-jobs.html">Browse Jobs</a></li>
+                        <li><a href="career-advice.html">Career Resources</a></li>
+                        <li><a href="resume-builder.html">Resume Builder</a></li>
+                        <li><a href="#">Job Alerts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>For Employers</h3>
+                    <ul>
+                        <li><a href="post-job.html">Post a Job</a></li>
+                        <li><a href="#">Search Resumes</a></li>
+                        <li><a href="solutions.html">Recruiting Solutions</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Main St, City, Country</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@jobconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 JobConnect. All rights reserved. | Final Year Project - Online Job Portal</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import jobService from './assets/js/services/job-service.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const jobDetailsContent = document.getElementById('job-details-content');
+            const urlParams = new URLSearchParams(window.location.search);
+            const jobId = urlParams.get('id');
+
+            if (jobId) {
+                const result = await jobService.getJob(jobId);
+                if (result.success) {
+                    const job = result.job;
+                    jobDetailsContent.innerHTML = `
+                        <div class="job-details-header">
+                            <h1>${job.title}</h1>
+                            <p>${job.company} - ${job.location}</p>
+                        </div>
+                        <div class="job-details-body">
+                            <p>${job.description}</p>
+                            <p><strong>Salary:</strong> ${job.salaryMin} - ${job.salaryMax}</p>
+                            <p><strong>Job Type:</strong> ${job.jobType}</p>
+                            <p><strong>Experience Level:</strong> ${job.experienceLevel}</p>
+                        </div>
+                        <div class="job-details-footer">
+                             <a href="apply.html?jobId=${job.id}" class="btn btn-primary">Apply Now</a>
+                        </div>
+                    `;
+                } else {
+                    jobDetailsContent.innerHTML = `<p>Job not found.</p>`;
+                }
+            } else {
+                jobDetailsContent.innerHTML = `<p>No job selected.</p>`;
+            }
+        });
+    </script>
+
+</body>
+</html>

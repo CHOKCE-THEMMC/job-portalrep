@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job - JobConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    <a href="index.html">JobConnect</a>
+                </div>
+
+                <div class="menu-toggle" id="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="find-jobs.html" class="nav-link">Find Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="post-job.html" class="nav-link active">Post a Job</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="career-advice.html" class="nav-link">Career Advice</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About Us</a>
+                    </li>
+                </ul>
+                </nav>
+
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline" id="login-link">Login</a>
+                    <a href="register.html" class="btn btn-primary" id="register-link">Register</a>
+                    <a href="dashboard.html" class="btn btn-primary" id="dashboard-link" style="display: none;">Dashboard</a>
+                    <button class="btn btn-outline" id="logout-btn" style="display: none;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="post-job-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Post Your Job Opening</h1>
+                    <p>Reach thousands of qualified candidates and find your next great hire</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">50,000+</span>
+                            <span class="stat-label">Active Candidates</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">Success Rate</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">14 Days</span>
+                            <span class="stat-label">Avg. Time to Hire</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Job Posting Form Section -->
+        <section class="post-job-section">
+            <div class="container">
+                <div class="form-wrapper">
+                    <div class="form-header">
+                        <h2>Job Details</h2>
+                        <p>Fill out the information below to post your job opening</p>
+                    </div>
+                    
+                    <form class="post-job-form" id="jobPostForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="title" class="required-field">
+                                    <i class="fas fa-briefcase"></i>
+                                    Job Title
+                                </label>
+                                <input type="text" id="title" name="title" placeholder="e.g., Senior Software Engineer" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company" class="required-field">
+                                    <i class="fas fa-building"></i>
+                                    Company Name
+                                </label>
+                                <input type="text" id="company" name="company" placeholder="Your company name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="location" class="required-field">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Location
+                                </label>
+                                <input type="text" id="location" name="location" placeholder="e.g., New York, NY (or Remote)" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="jobType" class="required-field">
+                                    <i class="fas fa-clock"></i>
+                                    Job Type
+                                </label>
+                                <select id="jobType" name="jobType" required>
+                                    <option value="">Select Job Type</option>
+                                    <option value="Full Time">Full Time</option>
+                                    <option value="Part Time">Part Time</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Remote">Remote</option>
+                                    <option value="Internship">Internship</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="salaryMin" class="required-field">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    Minimum Salary
+                                </label>
+                                <input type="number" id="salaryMin" name="salaryMin" placeholder="e.g., 80000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="salaryMax" class="required-field">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    Maximum Salary
+                                </label>
+                                <input type="number" id="salaryMax" name="salaryMax" placeholder="e.g., 100000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="description" class="required-field">
+                                <i class="fas fa-file-alt"></i>
+                                Job Description
+                            </label>
+                            <textarea id="description" name="description" placeholder="Describe the role, responsibilities, qualifications, and benefits" rows="8" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactEmail" class="required-field">
+                                    <i class="fas fa-envelope"></i>
+                                    Contact Email
+                                </label>
+                                <input type="email" id="contactEmail" name="contactEmail" placeholder="hr@yourcompany.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="applicationDeadline">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Application Deadline
+                                </label>
+                                <input type="date" id="applicationDeadline" name="applicationDeadline">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="previewBtn">
+                                <i class="fas fa-eye"></i>
+                                Preview Job
+                            </button>
+                            <button type="submit" class="btn btn-primary submit-job-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Post Job
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Pricing Info Sidebar -->
+                <div class="pricing-sidebar">
+                    <div class="pricing-card">
+                        <h3>Job Posting Package</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">99</span>
+                            <span class="period">/30 days</span>
+                        </div>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> 30-day job listing</li>
+                            <li><i class="fas fa-check"></i> Unlimited applications</li>
+                            <li><i class="fas fa-check"></i> Resume database access</li>
+                            <li><i class="fas fa-check"></i> Email notifications</li>
+                            <li><i class="fas fa-check"></i> Priority support</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips-card">
+                        <h4>💡 Tips for Better Results</h4>
+                        <ul>
+                            <li>Use clear, specific job titles</li>
+                            <li>Include salary range to attract more candidates</li>
+                            <li>Highlight unique benefits and company culture</li>
+                            <li>Be specific about required skills and experience</li>
+                            <li>Respond to applications promptly</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="auth-prompt" class="container" style="display: none; text-align: center; padding: 50px;">
+        <h2>Please Log In to Post a Job</h2>
+        <p>You must be logged in to post a job. Please log in or create an account to continue.</p>
+        <a href="login.html" class="btn btn-primary">Login</a>
+        <a href="register.html" class="btn btn-outline">Register</a>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>JobConnect</h3>
+                    <p>The leading platform for job seekers and employers to connect with opportunities.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>For Job Seekers</h3>
+                    <ul>
+                        <li><a href="find-jobs.html">Browse Jobs</a></li>
+                        <li><a href="career-advice.html">Career Resources</a></li>
+                        <li><a href="resume-builder.html">Resume Builder</a></li>
+                        <li><a href="#">Job Alerts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>For Employers</h3>
+                    <ul>
+                        <li><a href="post-job.html">Post a Job</a></li>
+                        <li><a href="#">Search Resumes</a></li>
+                        <li><a href="solutions.html">Recruiting Solutions</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Main St, City, Country</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@jobconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 JobConnect. All rights reserved. | Final Year Project - Online Job Portal</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+        import { auth } from "./assets/js/firebase-init.js";
+
+        const mainContent = document.getElementById("main-content");
+        const authPrompt = document.getElementById("auth-prompt");
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                mainContent.style.display = "block";
+                authPrompt.style.display = "none";
+            } else {
+                mainContent.style.display = "none";
+                authPrompt.style.display = "block";
+            }
+        });
+    </script>
+
+    <script type="module" src="assets/js/pages/post-job.js"></script>
+</body>
+</html>

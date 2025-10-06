@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - JobConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .story-image img, .member-photo img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1rem;
+            background-color: #f0f0f0;
+        }
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .story-image-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    <a href="index.html">JobConnect</a>
+                </div>
+
+                <div class="menu-toggle" id="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="find-jobs.html" class="nav-link">Find Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="post-job.html" class="nav-link">Post a Job</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="career-advice.html" class="nav-link">Career Advice</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link active">About Us</a>
+                    </li>
+                </ul>
+                </nav>
+
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline" id="login-link">Login</a>
+                    <a href="register.html" class="btn btn-primary" id="register-link">Register</a>
+                    <a href="dashboard.html" class="btn btn-primary" id="dashboard-link" style="display: none;">Dashboard</a>
+                    <button class="btn btn-outline" id="logout-btn" style="display: none;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>About JobConnect</h1>
+                    <p>Connecting talent with opportunity, building careers that matter since 2023</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Story -->
+        <section class="company-story">
+            <div class="container">
+                <div class="story-content">
+                    <div class="story-text">
+                        <h2>Our Story</h2>
+                        <p>Founded in 2023, JobConnect emerged from a simple yet powerful idea: the job search process should be intuitive, efficient, and rewarding for both job seekers and employers. What started as a final year project has evolved into a comprehensive platform that serves thousands of users daily.</p>
+                        <p>We recognized the challenges faced by both job seekers struggling to find the right opportunities and employers having difficulty connecting with qualified candidates. Our solution bridges this gap through innovative technology, user-centric design, and a deep understanding of the modern job market.</p>
+                    </div>
+                    <div class="story-image-container">
+                        <img src="assets/images/our_story.jpg" alt="Our team working together">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="container">
+                <h2>Meet Our Team</h2>
+                <p class="team-intro">Behind JobConnect is a passionate team of developers, designers, and career experts dedicated to transforming the job search experience.</p>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="assets/images/WhatsApp Image 2025-10-04 at 01.11.50_d054297d.jpg" alt="Photo of John Phiri">
+                        </div>
+                        <h4>John Phiri</h4>
+                        <p class="member-role">Founder & CEO</p>
+                        <p class="member-bio">Computer Science graduate with a passion for connecting people with opportunities.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="assets/images/Doris Mushitu.jpg" alt="Photo of Doris Mushitu">
+                        </div>
+                        <h4>Doris Mushitu</h4>
+                        <p class="member-role">Lead Developer</p>
+                        <p class="member-bio">Full-stack developer focused on creating seamless user experiences.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">
+                           <img src="assets/images/Thelma Lubinda.jpg" alt="Photo of Thelma Lubinda">
+                        </div>
+                        <h4>Thelma Lubinda</h4>
+                        <p class="member-role">UX/UI Designer</p>
+                        <p class="member-bio">Design expert committed to making job searching intuitive and enjoyable.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-dribbble"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="assets/images/team_member_4.jpg" alt="Photo of team member">
+                        </div>
+                        <h4>Emily Davis</h4>
+                        <p class="member-role">Career Counselor</p>
+                        <p class="member-bio">HR professional helping job seekers navigate their career journeys.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <!-- ... footer content ... -->
+    </footer>
+
+    <script type="module" src="assets/js/firebase-init.js"></script>
+    <script type="module" src="assets/js/auth-state.js"></script>
+</body>
+</html>
